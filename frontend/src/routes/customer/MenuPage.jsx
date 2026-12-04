@@ -70,7 +70,7 @@ export function MenuPage() {
         </div>
 
         {visibleDishes.length > 0 ? (
-          <div className="mt-6 grid grid-cols-2 gap-3.5 sm:gap-5 md:grid-cols-3 lg:mt-8 lg:grid-cols-4 lg:gap-6">
+          <div className="mt-6 grid grid-cols-1 gap-3.5 min-[375px]:grid-cols-2 sm:gap-5 md:grid-cols-3 lg:mt-8 lg:grid-cols-4 lg:gap-6">
             {visibleDishes.map((dish) => (
               <MenuDishCard
                 key={dish.id}

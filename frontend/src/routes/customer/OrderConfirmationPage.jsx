@@ -71,7 +71,7 @@ export function OrderConfirmationPage() {
   return (
     <section className="page-leaf-edge bg-cream py-10 sm:py-14">
       <Container>
-        <div className="mx-auto max-w-3xl">
+        <div className="mx-auto min-w-0 max-w-3xl">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <Link
               to={ROUTES.ORDERS}
@@ -141,7 +141,7 @@ export function OrderConfirmationPage() {
                           />
                         </div>
                         <div className="min-w-0 flex-1">
-                          <p className="text-sm font-semibold text-ink">{item.name}</p>
+                          <p className="break-words text-sm font-semibold text-ink">{item.name}</p>
                           {customizationEntries.length > 0 ? (
                             <p className="text-xs text-ink-muted">
                               {customizationEntries
@@ -165,7 +165,7 @@ export function OrderConfirmationPage() {
 
             {/* Address & Payment */}
             <div className="mt-6 grid gap-6 border-t border-black/[0.06] pt-6 text-sm sm:grid-cols-2">
-              <div>
+              <div className="min-w-0">
                 <h2 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-brand">
                   <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
                   Delivery Address
@@ -186,7 +186,7 @@ export function OrderConfirmationPage() {
                 ) : null}
               </div>
 
-              <div>
+              <div className="min-w-0">
                 <h2 className="text-xs font-semibold uppercase tracking-wide text-brand">
                   Payment & Pricing
                 </h2>
@@ -195,7 +195,7 @@ export function OrderConfirmationPage() {
                   Payment Status: {order.paymentStatus}
                 </p>
                 {order.razorpayPaymentId ? (
-                  <p className="mt-0.5 text-xs text-ink-muted">
+                  <p className="mt-0.5 break-all text-xs text-ink-muted">
                     Transaction ID: {order.razorpayPaymentId}
                   </p>
                 ) : null}

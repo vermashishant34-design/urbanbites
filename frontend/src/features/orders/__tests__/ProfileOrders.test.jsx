@@ -157,4 +157,41 @@ describe('Customer Profile — My Orders', () => {
     });
     expect(screen.getByText('Confirmed')).toBeTruthy();
   });
+
+  it('wraps long food names and keeps account navigation constrained with min-w-0', async () => {
+    checkoutApi.fetchMyOrdersRequest.mockResolvedValue({
+      orders: [
+        {
+          _id: 'ord-long',
+          orderNumber: 'UB-LONG-01',
+          createdAt: '2026-12-03T12:00:00.000Z',
+          status: 'confirmed',
+          paymentMethod: 'cod',
+          paymentStatus: 'pending',
+          items: [
+            {
+              dishId: 'classic-burger',
+              name: 'Smoky Double Cheeseburger With Extra Caramelized Onions & Truffle Mayo',
+              quantity: 2,
+              unitPrice: 219,
+            },
+          ],
+          pricing: { subtotal: 438, deliveryFee: 40, taxAmount: 22, discount: 0, total: 500 },
+        },
+      ],
+    });
+
+    renderProfile(ROUTES.ORDERS);
+
+    const nav = screen.getByRole('navigation', { name: /Account sections/i });
+    expect(nav.className).toContain('w-full');
+    expect(nav.className).toContain('min-w-0');
+
+    await waitFor(() => {
+      expect(screen.getByText(/Smoky Double Cheeseburger With Extra Caramelized Onions/i)).toBeTruthy();
+    });
+    const foodText = screen.getByText(/Smoky Double Cheeseburger With Extra Caramelized Onions/i);
+    expect(foodText.className).toContain('break-words');
+    expect(foodText.className).not.toContain('truncate');
+  });
 });

@@ -140,7 +140,7 @@ export function HeroSection() {
             {slide.badge}
           </span>
 
-          <h1 className="mt-4 font-display text-4xl font-bold leading-[1.1] text-cream sm:text-5xl md:text-[clamp(40px,4vw,68px)] md:leading-[1.06]">
+          <h1 className="mt-4 font-display text-[32px] font-bold leading-[1.12] text-cream sm:text-5xl md:text-[clamp(40px,4vw,68px)] md:leading-[1.06]">
             {slide.title.map((word, i) => (
               <Fragment key={i}>
                 {i > 0 ? ' ' : null}
@@ -153,11 +153,11 @@ export function HeroSection() {
             ))}
           </h1>
 
-          <p className="mt-4 max-w-md text-base leading-relaxed text-cream/85 2xl:text-[17px]">
+          <p className="mt-3 max-w-md text-sm leading-relaxed text-cream/85 sm:mt-4 sm:text-base 2xl:text-[17px]">
             {slide.description}
           </p>
 
-          <div className="mt-6 flex flex-wrap items-center gap-4">
+          <div className="mt-5 flex flex-wrap items-center gap-3 sm:mt-6 sm:gap-4">
             <Button as="a" href={slide.cta.href} variant="primary" size="lg">
               {slide.cta.label}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />

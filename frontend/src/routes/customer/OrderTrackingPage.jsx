@@ -224,7 +224,7 @@ export function OrderTrackingPage() {
 
           {/* Delivery Address, Payment & Items */}
           <div className="grid gap-6 md:grid-cols-2">
-            <div className="card-surface rounded-2xl bg-white p-6">
+            <div className="card-surface min-w-0 rounded-2xl bg-white p-5 sm:p-6">
               <h2 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-brand">
                 <MapPin className="h-4 w-4" aria-hidden="true" />
                 Delivery Address
@@ -245,7 +245,7 @@ export function OrderTrackingPage() {
               ) : null}
             </div>
 
-            <div className="card-surface rounded-2xl bg-white p-6">
+            <div className="card-surface min-w-0 rounded-2xl bg-white p-5 sm:p-6">
               <h2 className="text-xs font-semibold uppercase tracking-wide text-brand">
                 Payment Summary
               </h2>
@@ -262,7 +262,7 @@ export function OrderTrackingPage() {
           </div>
 
           {/* Ordered Products */}
-          <div className="card-surface rounded-2xl bg-white p-6">
+          <div className="card-surface min-w-0 rounded-2xl bg-white p-5 sm:p-6">
             <h2 className="text-xs font-semibold uppercase tracking-wide text-brand">
               Ordered Items
             </h2>

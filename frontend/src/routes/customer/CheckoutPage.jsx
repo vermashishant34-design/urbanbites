@@ -275,7 +275,7 @@ export function CheckoutPage() {
         ) : null}
 
         <form onSubmit={handlePlaceOrder} noValidate className="mt-6 grid gap-8 lg:grid-cols-[1fr_400px]">
-          <div className="space-y-6">
+          <div className="min-w-0 space-y-6">
             {/* A. Delivery Address */}
             <div className="card-surface rounded-2xl bg-white p-5 sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -544,7 +544,7 @@ export function CheckoutPage() {
           </div>
 
           {/* B. Order Summary + D. Place Order */}
-          <aside className="card-surface h-fit rounded-2xl bg-white p-5 sm:p-6">
+          <aside className="card-surface h-fit min-w-0 rounded-2xl bg-white p-4 sm:p-6">
             <h2 className="font-display text-xl font-bold text-ink">Order Summary</h2>
 
             <ul className="mt-4 divide-y divide-black/[0.06]">

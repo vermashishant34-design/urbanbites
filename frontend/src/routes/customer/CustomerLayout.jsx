@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Outlet, useNavigate } from 'react-router-dom';
 
+import { MobileBottomNav } from '../../components/layout/MobileBottomNav.jsx';
 import { SiteFooter } from '../../components/layout/SiteFooter.jsx';
 import { SiteHeader } from '../../components/layout/SiteHeader.jsx';
 import { ROLES, ROUTES } from '../../constants/index.js';
@@ -137,9 +138,12 @@ export function CustomerLayout() {
   );
 
   return (
-    <div id="top" className="flex min-h-screen flex-col bg-cream">
+    <div
+      id="top"
+      className="flex min-h-screen flex-col bg-cream pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0"
+    >
       <SiteHeader cartCount={cartCount} />
-      <main className="flex-1">
+      <main className="w-full min-w-0 flex-1">
         <Outlet
           context={{
             addToCart,
@@ -153,6 +157,7 @@ export function CustomerLayout() {
         />
       </main>
       <SiteFooter />
+      <MobileBottomNav cartCount={cartCount} />
     </div>
   );
 }

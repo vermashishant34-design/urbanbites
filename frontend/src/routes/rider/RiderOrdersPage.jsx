@@ -87,7 +87,7 @@ export function RiderOrdersPage() {
             const dStatus = order.deliveryStatus;
 
             return (
-              <div key={order._id} className="card-surface rounded-2xl bg-white p-5 sm:p-6">
+              <div key={order._id} className="card-surface min-w-0 rounded-2xl bg-white p-4 sm:p-6">
                 <div className="flex flex-wrap items-start justify-between gap-4 border-b border-black/[0.06] pb-4">
                   <div>
                     <div className="flex flex-wrap items-center gap-2.5">
@@ -115,7 +115,7 @@ export function RiderOrdersPage() {
                 </div>
 
                 <div className="mt-4 grid gap-4 md:grid-cols-2">
-                  <div>
+                  <div className="min-w-0">
                     <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-brand">
                       <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
                       Customer & Delivery Address

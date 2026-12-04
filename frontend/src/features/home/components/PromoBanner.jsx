@@ -20,10 +20,10 @@ export function PromoBanner() {
         >
           <div className="relative z-10 flex flex-1 flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-6 lg:gap-10">
             <div className="shrink-0">
-              <h2 className="whitespace-nowrap font-display text-3xl font-bold leading-none text-cream sm:text-4xl lg:text-[42px]">
-                Get <em className="text-5xl font-semibold italic text-gold sm:text-6xl">50%</em> OFF
+              <h2 className="font-display text-2xl font-bold leading-none text-cream sm:whitespace-nowrap sm:text-4xl lg:text-[42px]">
+                Get <em className="text-4xl font-semibold italic text-gold sm:text-6xl">50%</em> OFF
               </h2>
-              <p className="mt-1 whitespace-nowrap text-base font-semibold text-cream sm:text-xl 2xl:text-[22px]">
+              <p className="mt-1 text-sm font-semibold text-cream sm:whitespace-nowrap sm:text-xl 2xl:text-[22px]">
                 on your first order
               </p>
             </div>

@@ -114,21 +114,21 @@ export function ProfilePage({ defaultSection = 'profile' }) {
           {/* Profile Sidebar Navigation */}
           <nav
             aria-label="Account sections"
-            className="card-surface flex h-fit gap-2 rounded-2xl bg-white p-2 lg:flex-col"
+            className="card-surface flex h-fit w-full min-w-0 flex-wrap gap-2 rounded-2xl bg-white p-2 lg:flex-col"
           >
             <button
               type="button"
               onClick={() => setActiveSection('profile')}
               aria-current={activeSection === 'profile' ? 'page' : undefined}
               className={cx(
-                'flex flex-1 items-center gap-2.5 rounded-xl px-4 py-2.5 text-left text-sm font-semibold transition-colors lg:flex-none',
+                'flex min-w-0 flex-1 items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-left text-xs font-semibold transition-colors sm:justify-start sm:px-4 sm:text-sm lg:flex-none',
                 activeSection === 'profile'
                   ? 'bg-brand text-cream'
                   : 'text-ink/80 hover:bg-cream hover:text-brand'
               )}
             >
               <UserIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
-              Account Details
+              <span className="truncate">Account Details</span>
             </button>
 
             <button
@@ -136,41 +136,41 @@ export function ProfilePage({ defaultSection = 'profile' }) {
               onClick={() => setActiveSection('orders')}
               aria-current={activeSection === 'orders' ? 'page' : undefined}
               className={cx(
-                'flex flex-1 items-center gap-2.5 rounded-xl px-4 py-2.5 text-left text-sm font-semibold transition-colors lg:flex-none',
+                'flex min-w-0 flex-1 items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-left text-xs font-semibold transition-colors sm:justify-start sm:px-4 sm:text-sm lg:flex-none',
                 activeSection === 'orders'
                   ? 'bg-brand text-cream'
                   : 'text-ink/80 hover:bg-cream hover:text-brand'
               )}
             >
               <Package className="h-4 w-4 shrink-0" aria-hidden="true" />
-              My Orders
+              <span className="truncate">My Orders</span>
             </button>
           </nav>
 
           {/* Main Section Content */}
-          <div>
+          <div className="min-w-0 w-full">
             {activeSection === 'profile' ? (
-              <div className="card-surface rounded-2xl bg-white p-6 sm:p-8">
+              <div className="card-surface min-w-0 rounded-2xl bg-white p-5 sm:p-8">
                 <h2 className="font-display text-2xl font-bold text-ink">Account Details</h2>
                 <dl className="mt-5 grid gap-4 text-sm sm:grid-cols-2">
-                  <div className="rounded-xl bg-card p-4 ring-1 ring-black/[0.06]">
+                  <div className="min-w-0 rounded-xl bg-card p-4 ring-1 ring-black/[0.06]">
                     <dt className="text-xs font-semibold uppercase tracking-wide text-brand">
                       Full Name
                     </dt>
-                    <dd className="mt-1 font-medium text-ink">{user?.fullName}</dd>
+                    <dd className="mt-1 break-words font-medium text-ink">{user?.fullName}</dd>
                   </div>
-                  <div className="rounded-xl bg-card p-4 ring-1 ring-black/[0.06]">
+                  <div className="min-w-0 rounded-xl bg-card p-4 ring-1 ring-black/[0.06]">
                     <dt className="text-xs font-semibold uppercase tracking-wide text-brand">
                       Email Address
                     </dt>
-                    <dd className="mt-1 font-medium text-ink">{user?.email}</dd>
+                    <dd className="mt-1 break-all font-medium text-ink">{user?.email}</dd>
                   </div>
                   {user?.phone ? (
-                    <div className="rounded-xl bg-card p-4 ring-1 ring-black/[0.06]">
+                    <div className="min-w-0 rounded-xl bg-card p-4 ring-1 ring-black/[0.06]">
                       <dt className="text-xs font-semibold uppercase tracking-wide text-brand">
                         Phone Number
                       </dt>
-                      <dd className="mt-1 font-medium text-ink">{user.phone}</dd>
+                      <dd className="mt-1 break-words font-medium text-ink">{user.phone}</dd>
                     </div>
                   ) : null}
                 </dl>
@@ -234,11 +234,11 @@ export function ProfilePage({ defaultSection = 'profile' }) {
                       return (
                         <li
                           key={order._id}
-                          className="card-surface rounded-2xl bg-white p-5 sm:p-6"
+                          className="card-surface w-full min-w-0 rounded-2xl bg-white p-4 sm:p-6"
                         >
-                          <div className="flex flex-wrap items-start justify-between gap-3 border-b border-black/[0.06] pb-4">
-                            <div>
-                              <p className="text-sm font-bold text-ink sm:text-base">
+                          <div className="flex flex-wrap items-start justify-between gap-2 border-b border-black/[0.06] pb-4">
+                            <div className="min-w-0">
+                              <p className="break-all text-sm font-bold text-ink sm:text-base">
                                 {order.orderNumber}
                               </p>
                               {order.createdAt ? (
@@ -265,8 +265,8 @@ export function ProfilePage({ defaultSection = 'profile' }) {
                           </div>
 
                           {/* Product thumbnails & names */}
-                          <div className="mt-4 flex flex-wrap items-center gap-3">
-                            <div className="flex -space-x-2">
+                          <div className="mt-4 flex flex-wrap items-start gap-3">
+                            <div className="flex shrink-0 -space-x-2">
                               {items.slice(0, 3).map((item, idx) => (
                                 <div
                                   key={`${item.cartKey ?? item.dishId}-${idx}`}
@@ -281,7 +281,7 @@ export function ProfilePage({ defaultSection = 'profile' }) {
                               ))}
                             </div>
                             <div className="min-w-0 flex-1">
-                              <p className="truncate text-sm font-medium text-ink">
+                              <p className="break-words text-sm font-medium leading-snug text-ink">
                                 {items.map((i) => `${i.name} × ${i.quantity}`).join(', ')}
                               </p>
                               <p className="mt-0.5 text-xs text-ink-muted">

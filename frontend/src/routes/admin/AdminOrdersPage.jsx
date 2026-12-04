@@ -247,7 +247,7 @@ export function AdminOrdersPage() {
             {orders.map((order) => {
               const nextAction = NEXT_PRIMARY_STATUS[order.status];
               return (
-                <li key={order._id} className="card-surface rounded-2xl bg-white p-4">
+                <li key={order._id} className="card-surface min-w-0 rounded-2xl bg-white p-4">
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <p className="font-bold text-ink">{order.orderNumber}</p>

@@ -589,7 +589,7 @@ export function AdminMenuPage() {
             </div>
           </div>
 
-          <form onSubmit={handleCreateCategory} className="flex gap-2">
+          <form onSubmit={handleCreateCategory} className="flex w-full flex-wrap gap-2 sm:w-auto">
             <label htmlFor="new-category-name" className="sr-only">
               New category name
             </label>
@@ -599,7 +599,7 @@ export function AdminMenuPage() {
               value={newCategoryName}
               onChange={(e) => setNewCategoryName(e.target.value)}
               placeholder="New category name..."
-              className="rounded-xl border border-black/10 bg-white px-3.5 py-2 text-sm text-ink placeholder:text-ink-muted/70 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
+              className="min-w-0 flex-1 rounded-xl border border-black/10 bg-white px-3.5 py-2 text-sm text-ink placeholder:text-ink-muted/70 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20 sm:w-48 sm:flex-none"
             />
             <button
               type="submit"

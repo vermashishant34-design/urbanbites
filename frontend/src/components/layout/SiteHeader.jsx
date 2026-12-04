@@ -307,7 +307,10 @@ export function SiteHeader({ cartCount = 0 }) {
 
       {/* Mobile search + nav panel */}
       {menuOpen ? (
-        <div id="mobile-navigation" className="border-t border-black/[0.06] bg-cream lg:hidden">
+        <div
+          id="mobile-navigation"
+          className="max-h-[calc(100svh-4rem)] overflow-y-auto border-t border-black/[0.06] bg-cream lg:hidden"
+        >
           <Container className="py-4">
             <nav className="mt-3 flex flex-col" aria-label="Mobile">
               {NAV_LINKS.map((link) => {

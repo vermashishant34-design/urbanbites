@@ -51,7 +51,7 @@ export function MenuDishCard({ dish, liked, onToggleLike, onAddToCart }) {
           onClick={() => onToggleLike(dish.id)}
           aria-label={liked ? `Remove ${dish.name} from favorites` : `Add ${dish.name} to favorites`}
           aria-pressed={liked}
-          className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-white/85 text-ink backdrop-blur transition-colors hover:bg-white"
+          className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-white/85 text-ink backdrop-blur transition-colors hover:bg-white sm:h-8 sm:w-8"
         >
           <Heart className={cx('h-4 w-4', liked ? 'fill-red-500 text-red-500' : 'text-ink/60')} />
         </button>
@@ -87,7 +87,7 @@ export function MenuDishCard({ dish, liked, onToggleLike, onAddToCart }) {
             disabled={!isAvailable}
             onClick={() => isAvailable && onAddToCart?.(dish)}
             className={cx(
-              'flex min-h-9 items-center gap-1 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all duration-200 sm:px-4 sm:text-sm',
+              'flex min-h-[44px] items-center gap-1 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all duration-200 sm:min-h-9 sm:px-4 sm:text-sm',
               isAvailable
                 ? 'bg-brand text-cream hover:bg-brand/90 active:scale-95'
                 : 'cursor-not-allowed bg-black/10 text-ink-muted'
