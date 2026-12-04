@@ -5,6 +5,7 @@ import { MobileBottomNav } from '../../components/layout/MobileBottomNav.jsx';
 import { SiteFooter } from '../../components/layout/SiteFooter.jsx';
 import { SiteHeader } from '../../components/layout/SiteHeader.jsx';
 import { ROLES, ROUTES } from '../../constants/index.js';
+import { PwaBanners } from '../../features/pwa/PwaBanners.jsx';
 import { useAuth } from '../../features/auth/context/AuthContext.jsx';
 import { savePendingCartItem } from '../../features/auth/utils/pendingCart.js';
 import {
@@ -143,6 +144,7 @@ export function CustomerLayout() {
       className="flex min-h-screen flex-col bg-cream pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0"
     >
       <SiteHeader cartCount={cartCount} />
+      <PwaBanners />
       <main className="w-full min-w-0 flex-1">
         <Outlet
           context={{
