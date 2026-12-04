@@ -1,0 +1,247 @@
+@import 'tailwindcss';
+
+/* ---------------------------------------------------------------------------
+ * Urban Bites brand tokens.
+ *
+ * Palette locked to the approved design:
+ *   cream       #FBF4E8  page background
+ *   card        #FFFFFF  surface
+ *   brand       #0F5132  primary dark green (buttons, headings, icons)
+ *   forest      #0B3D2A  promo ticker + newsletter banner
+ *   gold        #F2A93B  accent (italic highlights, stars, CTAs)
+ *   ink         #1F1F1F  body text
+ *   charcoal    #1C1C1A  footer background
+ *
+ * Tailwind v4 is CSS-first: every custom property in @theme becomes a utility
+ * (bg-cream, text-brand, font-display, animate-marquee, ...).
+ * ------------------------------------------------------------------------- */
+@theme {
+  --color-cream: #fbf4e8;
+  --color-card: #fffbf3;
+  --color-brand: #0f5132;
+  --color-forest: #0b3d2a;
+  --color-gold: #f2a93b;
+  --color-gold-hover: #e39a2b;
+  --color-ink: #1f1f1f;
+  --color-ink-muted: #6b6b63;
+  --color-charcoal: #1c1c1a;
+  --color-cream-text: #ededed;
+  --color-cream-muted: #b8b8b0;
+
+  --font-sans: 'Poppins', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Playfair Display', ui-serif, Georgia, 'Times New Roman', serif;
+  --font-script: 'Caveat', 'Dancing Script', cursive;
+
+  --animate-marquee: marquee 28s linear infinite;
+  --animate-float-slow: float 6s ease-in-out infinite;
+  --animate-float-slower: float 9s ease-in-out infinite;
+  --animate-spin-slow: spin 18s linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+      transform: translateY(-14px) rotate(3deg);
+    }
+  }
+
+  @keyframes hero-fade {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes hero-ken-burns {
+    from {
+      transform: scale(1.12);
+    }
+
+    to {
+      transform: scale(1.18);
+    }
+  }
+}
+
+:root {
+  --nav-h: 103px;
+  --ticker-h: 48px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --nav-h: 69px;
+    --ticker-h: 52px;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    margin: 0;
+    padding: 0;
+    overflow-x: clip;
+  }
+
+  @media (min-width: 1536px) {
+    body {
+      font-size: 16px;
+    }
+  }
+
+  ::selection {
+    background-color: var(--color-gold);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .site-container {
+    width: 100%;
+    max-width: 1760px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  @media (min-width: 640px) {
+    .site-container {
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .site-container {
+      padding-left: 40px;
+      padding-right: 40px;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .site-container {
+      padding-left: 56px;
+      padding-right: 56px;
+    }
+  }
+}
+
+/* Very faint olive-green leaf illustrations sit at the far left and right
+ * edges of the page as a low-opacity decorative texture. */
+@layer utilities {
+  .page-leaf-edge {
+    background-image:
+      radial-gradient(ellipse 50px 180px at 0% 50%, rgba(15, 81, 50, 0.06), transparent 70%),
+      radial-gradient(ellipse 50px 180px at 100% 50%, rgba(15, 81, 50, 0.06), transparent 70%);
+  }
+
+  .card-surface {
+    background-color: var(--color-card);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  }
+
+  .hero-viewport {
+    min-height: calc(100vh - var(--nav-h) - var(--ticker-h));
+    min-height: calc(100svh - var(--nav-h) - var(--ticker-h));
+  }
+
+  @media (min-width: 768px) {
+    .hero-viewport {
+      min-height: 560px;
+      height: calc(100vh - var(--nav-h) - var(--ticker-h));
+      height: calc(100svh - var(--nav-h) - var(--ticker-h));
+      height: calc(100dvh - var(--nav-h) - var(--ticker-h));
+    }
+  }
+
+  .hero-bg-layer {
+    transform: scale(1.12);
+    transform-origin: 75% 55%;
+  }
+
+  .hero-bg-animate {
+    animation:
+      hero-fade 500ms ease-out both,
+      hero-ken-burns 8s ease-out forwards;
+  }
+
+  .hero-bg-img {
+    object-fit: cover;
+    object-position: 70% center;
+  }
+
+  .hero-scrim {
+    background:
+      linear-gradient(0deg, rgba(13, 13, 13, 0.5) 0%, transparent 25%),
+      rgba(13, 13, 13, 0.65);
+  }
+
+  @media (min-width: 768px) {
+    .hero-bg-img {
+      object-position: 75% center;
+    }
+
+    .hero-scrim {
+      background:
+        linear-gradient(0deg, rgba(13, 13, 13, 0.5) 0%, transparent 25%),
+        linear-gradient(
+          90deg,
+          rgba(13, 13, 13, 0.92) 0%,
+          rgba(13, 13, 13, 0.75) 30%,
+          rgba(13, 13, 13, 0.25) 55%,
+          rgba(13, 13, 13, 0) 75%
+        );
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

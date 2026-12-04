@@ -1,0 +1,19 @@
+import { ORDER_STATUS } from '../constants/index.js';
+
+export const ALLOWED_ORDER_TRANSITIONS = Object.freeze({
+  [ORDER_STATUS.PENDING]: [ORDER_STATUS.CONFIRMED, ORDER_STATUS.CANCELLED],
+  [ORDER_STATUS.CONFIRMED]: [ORDER_STATUS.PREPARING, ORDER_STATUS.CANCELLED],
+  [ORDER_STATUS.PREPARING]: [ORDER_STATUS.READY_FOR_PICKUP, ORDER_STATUS.CANCELLED],
+  [ORDER_STATUS.READY_FOR_PICKUP]: [ORDER_STATUS.OUT_FOR_DELIVERY, ORDER_STATUS.CANCELLED],
+  [ORDER_STATUS.OUT_FOR_DELIVERY]: [ORDER_STATUS.DELIVERED, ORDER_STATUS.CANCELLED],
+  [ORDER_STATUS.DELIVERED]: [],
+  [ORDER_STATUS.CANCELLED]: [],
+});
+
+export function getAllowedNextStatuses(currentStatus) {
+  return ALLOWED_ORDER_TRANSITIONS[currentStatus] ?? [];
+}
+
+export function isValidOrderTransition(currentStatus, nextStatus) {
+  return getAllowedNextStatuses(currentStatus).includes(nextStatus);
+}
