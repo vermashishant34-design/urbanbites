@@ -3,7 +3,12 @@ import { io } from 'socket.io-client';
 import { ROLES } from '../constants/index.js';
 import { getPanelRoleFromPath } from '../features/auth/api/authApi.js';
 
-const SOCKET_URL = import.meta.env.VITE_SOCKET_URL || 'http://localhost:5000';
+const SOCKET_URL =
+  import.meta.env.VITE_SOCKET_URL !== undefined
+    ? import.meta.env.VITE_SOCKET_URL
+    : import.meta.env.DEV
+      ? 'http://localhost:5000'
+      : undefined;
 
 /**
  * Creates a Socket.IO client for real-time order and delivery updates.
