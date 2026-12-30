@@ -15,8 +15,8 @@ services:
 
   backend:
     build:
-      context: ./backend
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: backend/Dockerfile
     container_name: urban-bites-backend
     restart: unless-stopped
     depends_on:
@@ -40,7 +40,7 @@ services:
     ports:
       - "5000:5000"
     volumes:
-      - urban_bites_uploads:/app/uploads
+      - urban_bites_uploads:/app/backend/uploads
 
   frontend:
     build:
