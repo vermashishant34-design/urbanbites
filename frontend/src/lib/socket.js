@@ -5,7 +5,7 @@ import { getPanelRoleFromPath } from '../features/auth/api/authApi.js';
 
 const SOCKET_URL =
   import.meta.env.VITE_SOCKET_URL !== undefined
-    ? import.meta.env.VITE_SOCKET_URL
+    ? import.meta.env.VITE_SOCKET_URL.trim().replace(/\/+$/, '')
     : import.meta.env.DEV
       ? 'http://localhost:5000'
       : undefined;

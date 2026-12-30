@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import { cx } from '../../lib/cx.js';
 
 /**
@@ -30,7 +31,7 @@ export function SectionHeading({
 
       <h2 className="mt-3 font-display text-2xl font-bold leading-tight text-ink sm:text-3xl md:text-[clamp(28px,2.4vw,40px)]">
         {words.map((word, i) => (
-          <span key={i}>
+          <Fragment key={i}>
             {i > 0 ? ' ' : null}
             {i === accentIndex ? (
               <span
@@ -44,7 +45,7 @@ export function SectionHeading({
             ) : (
               word
             )}
-          </span>
+          </Fragment>
         ))}
       </h2>
     </div>

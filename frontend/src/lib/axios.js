@@ -6,8 +6,10 @@ import { ROLES } from '../constants/index.js';
  * Shared Axios instance for every feature's `api/` layer.
  * Base URL comes from Vite env (import.meta.env), never hardcoded per call.
  */
+const prodApiBaseUrl = (import.meta.env.VITE_API_BASE_URL || '').trim().replace(/\/+$/, '');
+
 export const apiClient = axios.create({
-  baseURL: import.meta.env.DEV ? '' : import.meta.env.VITE_API_BASE_URL || '',
+  baseURL: import.meta.env.DEV ? '' : prodApiBaseUrl,
   withCredentials: true,
   timeout: 15000,
   headers: {

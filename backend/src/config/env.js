@@ -12,11 +12,13 @@ const toNumber = (value, fallback) => {
   return Number.isNaN(parsed) ? fallback : parsed;
 };
 
+const normalizeOrigin = (value = '') => value.trim().replace(/\/+$/, '');
+
 const toList = (value, fallback) => {
   const source = value && value.trim().length > 0 ? value : fallback;
   return source
     .split(',')
-    .map((item) => item.trim())
+    .map(normalizeOrigin)
     .filter(Boolean);
 };
 
@@ -34,7 +36,7 @@ const config = {
   MONGODB_URI: process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/urban_bites',
 
   // Client / CORS
-  CLIENT_URL: process.env.CLIENT_URL || 'http://localhost:5173',
+  CLIENT_URL: normalizeOrigin(process.env.CLIENT_URL || 'http://localhost:5173'),
   CORS_ORIGIN: toList(process.env.CORS_ORIGIN, 'http://localhost:5173'),
 
   // Auth
@@ -44,7 +46,7 @@ const config = {
   JWT_REFRESH_EXPIRES_IN: process.env.JWT_REFRESH_EXPIRES_IN || '7d',
   COOKIE_SECRET: process.env.COOKIE_SECRET || 'dev-cookie-secret-change-me',
   COOKIE_DOMAIN: process.env.COOKIE_DOMAIN || '',
-  COOKIE_SAME_SITE: process.env.COOKIE_SAME_SITE || 'lax',
+  COOKIE_SAME_SITE: (process.env.COOKIE_SAME_SITE || 'lax').trim().toLowerCase(),
 
   // Rate limiting
   RATE_LIMIT_WINDOW_MS: toNumber(process.env.RATE_LIMIT_WINDOW_MS, 15 * 60 * 1000),
