@@ -217,6 +217,20 @@ npm run dev:frontend
 
 ---
 
+## API Overview
+
+| Domain | Key Endpoints | Access |
+| --- | --- | --- |
+| **Health** | `GET /api/health` | Public (`200` ready / `503` degraded) |
+| **Auth** | `POST /api/v1/auth/signup`, `POST /api/v1/auth/login`, `POST /api/v1/auth/refresh`, `POST /api/v1/auth/logout`, `GET /api/v1/auth/me` | Public / Role-scoped cookie |
+| **Menu** | `GET /api/v1/menu`, `GET /api/v1/menu/:id` | Public |
+| **Cart & Addresses** | `GET/POST/PATCH/DELETE /api/v1/cart*`, `GET/POST /api/v1/addresses` | `customer` |
+| **Customer Orders** | `GET /api/v1/orders`, `POST /api/v1/orders`, `GET /api/v1/orders/:id`, `POST /api/v1/orders/:id/verify-razorpay` | `customer` |
+| **Admin Operations** | `GET /api/v1/admin/dashboard`, `GET /api/v1/admin/orders`, `PATCH /api/v1/admin/orders/:id/status`, `POST /api/v1/admin/orders/:id/assign-rider`, `GET/POST /api/v1/admin/riders`, `/api/v1/admin/menu*`, `/api/v1/admin/categories*` | `admin` |
+| **Rider Delivery** | `GET /api/v1/rider/dashboard`, `GET /api/v1/rider/orders`, `GET /api/v1/rider/history`, `PATCH /api/v1/rider/orders/:id/{accept,pickup,out-for-delivery,deliver}` | `rider` |
+
+---
+
 ## Testing, Lint & Build
 
 ```bash

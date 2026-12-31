@@ -195,7 +195,13 @@ export const verifyRazorpayPayment = asyncHandler(async (req, res) => {
     .update(`${razorpay_order_id}|${razorpay_payment_id}`)
     .digest('hex');
 
-  if (expectedSignature !== razorpay_signature) {
+  const expectedBuf = Buffer.from(expectedSignature, 'utf8');
+  const actualBuf = Buffer.from(String(razorpay_signature || ''), 'utf8');
+  const isSignatureValid =
+    expectedBuf.length === actualBuf.length &&
+    crypto.timingSafeEqual(expectedBuf, actualBuf);
+
+  if (!isSignatureValid) {
     order.paymentStatus = PAYMENT_STATUS.FAILED;
     await order.save();
     throw ApiError.badRequest('Payment signature verification failed');
